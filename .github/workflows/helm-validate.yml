@@ -1,0 +1,29 @@
+name: helm-validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Render chart with environment values
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/setup-helm@v4
+
+      - name: Add Datadog Helm repository
+        run: |
+          helm repo add datadog https://helm.datadoghq.com
+          helm repo update
+
+      - name: Render production values
+        run: helm template datadog-agent datadog/datadog --namespace datadog -f values.yaml -f values-prod.yaml > /dev/null
+
+      - name: Render non-production values
+        run: helm template datadog-agent datadog/datadog --namespace datadog -f values.yaml -f values-nonprod.yaml > /dev/null

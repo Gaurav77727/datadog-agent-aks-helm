@@ -1,0 +1,7 @@
+# Production overrides. Helm replaces lists instead of merging them,
+# so shared tags are repeated here.
+datadog:
+  clusterName: aks-prod
+  tags:
+    - "env:prod"
+    - "team:devops"

@@ -1,0 +1,36 @@
+# Base values for the Datadog Helm chart (datadog/datadog).
+# Secrets are never stored in Git: the API key is read from a Kubernetes Secret.
+datadog:
+  site: datadoghq.com                    # use datadoghq.eu, us3.datadoghq.com, etc. for other regions
+  apiKeyExistingSecret: datadog-secret   # Secret containing the key "api-key"
+  clusterName: aks-cluster
+  tags:
+    - "team:devops"
+  logs:
+    enabled: true
+    containerCollectAll: true
+  apm:
+    portEnabled: true
+  processAgent:
+    enabled: true
+    processCollection: true
+  orchestratorExplorer:
+    enabled: true
+  kubeStateMetricsCore:
+    enabled: true
+
+clusterAgent:
+  enabled: true
+  replicas: 2
+  createPodDisruptionBudget: true
+
+agents:
+  containers:
+    agent:
+      resources:
+        requests:
+          cpu: 200m
+          memory: 256Mi
+        limits:
+          cpu: 500m
+          memory: 512Mi

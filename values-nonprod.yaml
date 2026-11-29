@@ -1,0 +1,9 @@
+# Non-production overrides.
+datadog:
+  clusterName: aks-nonprod
+  tags:
+    - "env:nonprod"
+    - "team:devops"
+
+clusterAgent:
+  replicas: 1
